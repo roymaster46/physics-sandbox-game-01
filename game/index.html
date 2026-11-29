@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks Physics Sandbox</title>
+<meta name="description" content="Tumbleworks: an original 2D physics sandbox. Build towers, bridges and rocket cars from beams, planks, balls, wheels and ropes — then smash them with a wrecking ball.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="app">
+  <canvas id="game-canvas" aria-label="Tumbleworks physics sandbox"></canvas>
+
+  <header id="hud">
+    <div class="hud-title">
+      <strong>TUMBLEWORKS</strong>
+      <span>physics sandbox</span>
+    </div>
+    <div class="hud-stats">
+      <span id="hud-parts">Parts 0</span>
+      <span id="hud-joints">Joints 0</span>
+      <span id="hud-broken">Snapped 0</span>
+      <span id="hud-gravity">Gravity: Earth</span>
+    </div>
+    <div id="hud-state">Drag to build. The tower is already falling — catch it or smash it.</div>
+  </header>
+
+  <div id="shot-caption" style="display:none"></div>
+
+  <nav id="palette" aria-label="Build tools">
+    <button class="tool-btn active" data-tool="beam" title="Beam (1) — Drag to place a beam"><span class="tool-key">1</span><span class="tool-label">Beam</span></button>
+    <button class="tool-btn" data-tool="plank" title="Plank (2) — Drag to place a plank"><span class="tool-key">2</span><span class="tool-label">Plank</span></button>
+    <button class="tool-btn" data-tool="ball" title="Ball (3) — Click to drop a ball"><span class="tool-key">3</span><span class="tool-label">Ball</span></button>
+    <button class="tool-btn" data-tool="wheel" title="Wheel (4) — Click to drop a wheel"><span class="tool-key">4</span><span class="tool-label">Wheel</span></button>
+    <button class="tool-btn" data-tool="rope" title="Rope (5) — Drag from an anchor to hang a rope"><span class="tool-key">5</span><span class="tool-label">Rope</span></button>
+    <button class="tool-btn" data-tool="pin" title="Pin (6) — Drag between two parts to joint them"><span class="tool-key">6</span><span class="tool-label">Pin</span></button>
+    <button class="tool-btn" data-tool="wrecker" title="Wrecking Ball (7) — Click to hang a wrecking ball"><span class="tool-key">7</span><span class="tool-label">Wrecking Ball</span></button>
+    <button class="tool-btn" data-tool="rocket" title="Rocket (8) — Click to launch a rocket"><span class="tool-key">8</span><span class="tool-label">Rocket</span></button>
+    <button class="tool-btn" data-tool="eraser" title="Eraser (9) — Click a part to remove it"><span class="tool-key">9</span><span class="tool-label">Eraser</span></button>
+    <button class="tool-btn" data-tool="move" title="Move (0) — Drag parts around"><span class="tool-key">0</span><span class="tool-label">Move</span></button>
+  </nav>
+
+  <footer id="toolbar">
+    <div class="toolbar-group">
+      <button id="btn-pause" class="ctl-btn" title="Play / Pause (Space)">⏸ Pause</button>
+      <button id="btn-gravity" class="ctl-btn" title="Change gravity (G)">🌍 Earth</button>
+      <button id="btn-clear" class="ctl-btn" title="Clear everything (C)">✕ Clear</button>
+    </div>
+    <div class="toolbar-group" id="demo-bar">
+      <button class="demo-btn">Demo: Tower</button>
+      <button class="demo-btn">Demo: Bridge</button>
+      <button class="demo-btn">Demo: Car</button>
+    </div>
+    <div class="toolbar-hint">Keys 1–0 tools · Space pause · G gravity · C clear · D demo · right-click erase</div>
+  </footer>
+
+  <noscript>
+    <div id="noscript-note">Tumbleworks needs JavaScript: it is a live physics sandbox. Enable JavaScript and reload to build, smash and launch.</div>
+  </noscript>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
